@@ -1,0 +1,11 @@
+{
+  "model": "BaselineCNN",
+  "dataset": "Fashion-MNIST (6000-train / 1500-test subsample, seed 42)",
+  "params": 896906,
+  "test_accuracy": 0.8773,
+  "size_kb": 3507.6,
+  "single_image_latency_ms_median_of_100": 0.536,
+  "epochs_trained": 10,
+  "optimizer": "adam",
+  "lr": 0.001
+}

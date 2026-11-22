@@ -1,0 +1,31 @@
+# Single source of truth for Lab 6 task 1's training run.
+# Every script in this lab reads its defaults from here unless a study
+# script (worker_study.py, batch_study.py, ...) explicitly sweeps a field.
+
+seed: 42
+
+data:
+  n_train: 6000
+  n_test: 1500
+  batch_size: 128
+  num_workers: 2
+
+model:
+  name: BaselineCNN  # ../lab7/model.py — stand-in for "best model from Lab 3"
+
+train:
+  epochs: 10
+  optimizer: adam          # sgd | adam
+  lr: 0.001
+  momentum: 0.9            # used only when optimizer: sgd
+  scheduler: none          # none | step | cosine | plateau
+  step_size: 3
+  gamma: 0.5
+
+checkpoint:
+  dir: ./checkpoints
+  save_every_epoch: true
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: lab6_fashion_mnist
