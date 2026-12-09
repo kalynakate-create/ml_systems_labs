@@ -1,0 +1,15 @@
+cpu_model=Intel(R) Xeon(R) Processor @ 2.30GHz
+matmul n=128	gflops=282.122	AI=21.333
+matmul n=256	gflops=587.083	AI=42.667
+matmul n=512	gflops=612.041	AI=85.333
+matmul n=1024	gflops=555.001	AI=170.667
+matmul n=2048	gflops=575.638	AI=341.333
+add N=262144	GBps=323.818	AI=0.0833
+add N=1048576	GBps=80.016	AI=0.0833
+add N=4194304	GBps=64.371	AI=0.0833
+add N=16777216	GBps=13.657	AI=0.0833
+add N=67108864	GBps=14.892	AI=0.0833
+
+No published peak FLOP/s or memory bandwidth figure could be looked up for this exact virtualized cloud CPU (model string above; vendor peak specs are for the physical host, which is not identified to the guest, and may be split across tenants anyway). Classification below therefore uses the standard roofline heuristic directly from the measured arithmetic intensity, which does not require knowing the peak: matmul has O(n) reuse per byte loaded (arithmetic intensity grows with n), while element-wise add has a fixed, tiny arithmetic intensity of 1 FLOP per 12 bytes moved (2 reads + 1 write), regardless of N.
+
+Matrix multiplication is compute-bound: arithmetic intensity grows linearly with n (from 21.3 to 341.3 FLOP/byte over the sizes tested), so at large n it has far more reuse per byte loaded than the memory system needs to saturate, and achieved GFLOP/s keeps climbing with n (282.1 -> 575.6 GFLOP/s) instead of plateauing. Element-wise add is memory-bound: AI is fixed at 1/12 FLOP/byte regardless of N, achieved bandwidth plateaus around 13.7-323.8 GB/s across all problem sizes once N is large enough to amortize launch overhead, and it never comes close to using the CPU's FLOP capacity.

@@ -1,0 +1,18 @@
+{
+  "normal_batch": {
+    "ks_statistic": 0.032333333333333436,
+    "p_value": 0.9838780331181661,
+    "psi": 0.01980810651031114,
+    "alert": false,
+    "reference_mean": 0.2878936204103132,
+    "recent_mean": 0.2878382158592077
+  },
+  "drifted_batch": {
+    "ks_statistic": 0.8263333333333334,
+    "p_value": 1.489086342437181e-144,
+    "psi": 11.000004426463198,
+    "alert": true,
+    "reference_mean": 0.2878936204103132,
+    "recent_mean": 0.5955175031897403
+  }
+}

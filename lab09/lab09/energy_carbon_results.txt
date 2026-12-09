@@ -1,0 +1,6 @@
+train_epoch_wall_s=2.330
+train_epoch_co2_g=0.00004
+inference_500calls_wall_s=0.163
+inference_500calls_co2_g=0.00000
+
+These are ESTIMATES, not measurements, for several stated reasons: (1) this process runs inside a virtualized cloud container with no access to RAPL/NVML hardware power counters, so CodeCarbon falls back to a TDP-based model (nameplate thermal design power times CPU utilization) rather than reading actual drawn watts; (2) the container's vCPUs are time-shared with other tenants on the physical host, so the 'CPU utilization' CodeCarbon observes does not correspond to a dedicated machine's utilization; (3) the grid carbon intensity used to convert kWh to CO2eq is a regional/national average for wherever CodeCarbon believes this container is physically located (which may be wrong for a cloud VM, and does not reflect the real-time generation mix at the moment of the run); and (4) training here is a single epoch on a 6000-image subsample, not the full dataset or a full training run, so it under-estimates a real full-scale training job's footprint by roughly the ratio of epochs-and-dataset-size actually used in practice.

@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/aisodlc/lab10
+plugins: anyio-4.15.1, locust-2.48.0
+collecting ... collected 16 items
+
+tests/test_api.py::test_health PASSED                                    [  6%]
+tests/test_api.py::test_predict_valid_input PASSED                       [ 12%]
+tests/test_api.py::test_predict_rejects_wrong_row_count PASSED           [ 18%]
+tests/test_api.py::test_predict_rejects_wrong_col_count PASSED           [ 25%]
+tests/test_api.py::test_predict_rejects_out_of_range_pixels PASSED       [ 31%]
+tests/test_api.py::test_predict_rejects_missing_field PASSED             [ 37%]
+tests/test_preprocessing.py::test_validate_shape_accepts_28x28 PASSED    [ 43%]
+tests/test_preprocessing.py::test_validate_shape_rejects_wrong_row_count PASSED [ 50%]
+tests/test_preprocessing.py::test_validate_shape_rejects_wrong_col_count PASSED [ 56%]
+tests/test_preprocessing.py::test_validate_range_accepts_0_to_1 PASSED   [ 62%]
+tests/test_preprocessing.py::test_validate_range_rejects_negative PASSED [ 68%]
+tests/test_preprocessing.py::test_validate_range_rejects_above_one PASSED [ 75%]
+tests/test_preprocessing.py::test_preprocess_applies_correct_normalization PASSED [ 81%]
+tests/test_preprocessing.py::test_preprocess_rejects_bad_shape PASSED    [ 87%]
+tests/test_preprocessing.py::test_postprocess_probabilities_sum_to_one PASSED [ 93%]
+tests/test_regression.py::test_regression_accuracy_above_threshold PASSED [100%]
+
+============================== 16 passed in 2.40s ==============================

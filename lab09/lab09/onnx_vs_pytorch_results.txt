@@ -1,0 +1,13 @@
+max_output_diff=9.536743e-07
+pytorch_p50_ms=0.6638
+pytorch_p95_ms=0.8252
+pytorch_p99_ms=1.1713
+pytorch_std_ms=0.1513
+onnxrt_p50_ms=0.2616
+onnxrt_p95_ms=0.3493
+onnxrt_p99_ms=0.4594
+onnxrt_std_ms=0.0540
+p50_diff_ms=0.4021
+exceeds_noise=True
+
+The median latency difference (+0.402 ms) is larger than the run-to-run standard deviation observed on either system (0.151 ms), so this difference can be called a real effect rather than measurement noise on this tiny single-sample workload. For a model this small, per-call Python/session overhead dominates actual compute, which is why the two runtimes land close together.

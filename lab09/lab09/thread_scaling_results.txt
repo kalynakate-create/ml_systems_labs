@@ -1,0 +1,4 @@
+cpu_count=4
+threads=1	median_ms=29.0729	speedup=1.000	ideal=1.000
+threads=2	median_ms=16.2533	speedup=1.789	ideal=2.000
+threads=4	median_ms=9.2302	speedup=3.150	ideal=4.000

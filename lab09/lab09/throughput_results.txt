@@ -1,0 +1,9 @@
+batch=1	throughput=2832.85
+batch=2	throughput=3205.55
+batch=4	throughput=4192.13
+batch=8	throughput=5308.12
+batch=16	throughput=6205.96
+batch=32	throughput=6539.84
+batch=64	throughput=6622.17
+batch=128	throughput=5887.07
+saturation_batch_size=32

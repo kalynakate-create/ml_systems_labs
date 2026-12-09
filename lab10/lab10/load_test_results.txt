@@ -1,0 +1,4 @@
+concurrency=1	p50_ms=4.00	p95_ms=5.00	p99_ms=6.00	rps=255.01	failures=0
+concurrency=10	p50_ms=28.00	p95_ms=37.00	p99_ms=43.00	rps=343.86	failures=0
+concurrency=50	p50_ms=120.00	p95_ms=170.00	p99_ms=210.00	rps=380.46	failures=0
+concurrency=100	p50_ms=240.00	p95_ms=330.00	p99_ms=420.00	rps=370.64	failures=0

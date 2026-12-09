@@ -1,0 +1,3 @@
+scattered_alerts (days: T,F,T,F,F,F,F): trailing streak=0  retrain_triggered=False
+building_streak (days: F,F,F,F,T,T,T): trailing streak=3  retrain_triggered=True
+broken_streak (days: T,T,F,T,T,F,F): trailing streak=0  retrain_triggered=False
